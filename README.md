@@ -1,42 +1,36 @@
 # Catan Score Tracker
 
-A polished, mobile‑friendly score tracker for **Settlers of Catan** with optional support for **Cities & Knights**, **Seafarers**, and **Traders & Barbarians**. No build step required — just open `index.html`.
+A phone-friendly score tracker for Catan game nights, with optional Cities & Knights, Seafarers and Traders & Barbarians scoring. No install, no build step.
 
-## Features
-- Players (1–4), rename and color‑tag
-- Counters: Settlements, Cities, Victory Cards, (Seafarers) Islands, (T&B) Gold & Harbors
-- Derived awards: **Longest Road** (≥5 roads, incumbent advantage), **Harbormaster** (≥3 harbors, incumbent advantage)
-- Gold rank bonus: unique max +1, unique min −2
-- Metropolises (C&K): Science/Trade/Politics (+2 each), **Merchant** (+1), all globally exclusive
-- Reset Scores / Reset All / Clear Save
-- State saved to `localStorage`
-- Works great on phones, tablets, and desktops. Fullscreen toggle supported.
+**[Open the live tracker](https://redherringbeeps.github.io/catan-score-tracker/)**
 
-## Quick Start (GitHub)
-1. Create a new repo on GitHub (empty).
-2. Download this repo bundle as a ZIP from the link below or drag‑and‑drop the files.
-3. Commit `index.html`, `README.md`, `DESIGN_NOTES.md`, `LICENSE`, `.nojekyll` (and `.gitignore` if you want).
-4. Enable **GitHub Pages**:
-   - Settings → Pages → **Branch: main** → **/ (root)** → Save.
-   - Your app will be served at the URL GitHub shows.
+<img src="docs/screenshot.png" alt="The tracker on a phone, mid-game with Cities &amp; Knights on" width="320">
 
-## Run Locally
-Just open `index.html` in a browser.  
-For a local HTTP server (recommended for some browsers):
+## What it handles
+- 1 to 4 players with names and colours
+- Settlements, cities, roads and victory point cards, plus islands (Seafarers) and gold and harbors (Traders & Barbarians)
+- Longest Road (5+ roads) and Harbormaster (3+ harbors), where a tie keeps the current holder
+- Gold ranking: a unique leader gains 1 point, a unique last place loses 2
+- Cities & Knights metropolises and the Merchant, each held by one player at a time
+- Reset scores, reset everything, or clear the save
+- Saves the game in the browser, so a refresh never loses the score
+- Fullscreen mode for the table
+
+## How scoring works
+Every rule and edge case is written up in [DESIGN_NOTES.md](DESIGN_NOTES.md).
+
+## Built with
+One HTML file: React and Babel from a CDN, Tailwind from its CDN, system fonts, hosted on GitHub Pages.
+
+To run it locally, open `index.html`, or serve the folder:
+
 ```bash
-# Python 3
 python -m http.server 8080
 # then open http://localhost:8080
 ```
 
-## Tech
-- Single‑file React (UMD) + Babel via CDN
-- Tailwind CDN (no build pipeline)
-- System fonts only (no external font fetches)
+---
 
-## Notes
-- This repo is static and GitHub Pages ready — no Node needed.
-- All logic and UI are self‑contained in `index.html`.
+Unofficial fan project, not affiliated with or endorsed by CATAN GmbH. CATAN is a trademark of CATAN GmbH.
 
-## License
-MIT — see `LICENSE`.
+MIT licence © 2025 Denis Polishuk, see [LICENSE](LICENSE).
